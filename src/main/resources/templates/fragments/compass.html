@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="compass-wrap" th:fragment="compass">
+    <p class="from-page" style="margin-bottom: 0.5rem;">Navigate</p>
+    <div class="compass">
+        <span th:class="${'up' + (not navUp ? ' disabled' : '')}">
+            <a th:if="${navUp}" th:href="@{/nav/go/up}" th:text="${navCaseUpper} ? 'UP' : 'up'">up</a>
+            <th:block th:if="${not navUp}" th:text="${navCaseUpper} ? 'UP' : 'up'">up</th:block>
+        </span>
+        <span th:class="${'left' + (not navLeft ? ' disabled' : '')}">
+            <a th:if="${navLeft}" th:href="@{/nav/go/left}" th:text="${navCaseUpper} ? 'LEFT' : 'left'">left</a>
+            <th:block th:if="${not navLeft}" th:text="${navCaseUpper} ? 'LEFT' : 'left'">left</th:block>
+        </span>
+        <span class="center">·</span>
+        <span th:class="${'right' + (not navRight ? ' disabled' : '')}">
+            <a th:if="${navRight}" th:href="@{/nav/go/right}" th:text="${navCaseUpper} ? 'RIGHT' : 'right'">right</a>
+            <th:block th:if="${not navRight}" th:text="${navCaseUpper} ? 'RIGHT' : 'right'">right</th:block>
+        </span>
+        <span th:class="${'down' + (not navDown ? ' disabled' : '')}">
+            <a th:if="${navDown}" th:href="@{/nav/go/down}" th:text="${navCaseUpper} ? 'DOWN' : 'down'">down</a>
+            <th:block th:if="${not navDown}" th:text="${navCaseUpper} ? 'DOWN' : 'down'">down</th:block>
+        </span>
+    </div>
+</div>
+</body>
+</html>

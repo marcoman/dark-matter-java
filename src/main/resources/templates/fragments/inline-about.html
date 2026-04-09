@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="card inline-about" th:fragment="about">
+    <h1>About Dark Matter</h1>
+    <p>Dark Matter is a simple Spring Boot application with feature-flagged navigation and an about page.</p>
+    <h2>System details</h2>
+    <div class="about-info">
+        <p style="margin: 0.25rem 0;"><strong>Java:</strong> <span th:text="${sysInfo.javaVersion}">—</span></p>
+        <p style="margin: 0.25rem 0;"><strong>OS:</strong> <span th:text="${sysInfo.os}">—</span> <span th:text="${sysInfo.osRelease}">—</span></p>
+        <p style="margin: 0.25rem 0;"><strong>Machine:</strong> <span th:text="${sysInfo.machine}">—</span></p>
+        <p style="margin: 0.25rem 0;"><strong>Processor:</strong> <span th:text="${sysInfo.processor}">—</span></p>
+        <p style="margin: 0.25rem 0;"><strong>Memory total:</strong> <span th:text="${sysInfo.memoryTotalGb}">0</span> GB</p>
+        <p style="margin: 0.25rem 0;"><strong>Memory available:</strong> <span th:text="${sysInfo.memoryAvailableGb}">0</span> GB</p>
+        <p style="margin: 0.25rem 0;"><strong>CPU count:</strong> <span th:text="${sysInfo.cpuCount}">0</span></p>
+    </div>
+    <h2>Author</h2>
+    <p th:text="${author}">—</p>
+    <h2>Libraries used</h2>
+    <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+        <li th:each="lib : ${libraries}" th:text="${lib}">lib</li>
+    </ul>
+</div>
+</body>
+</html>
